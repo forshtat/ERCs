@@ -44,14 +44,11 @@
         ]
     },
     "then": {
-        "$comment": "An EIP-712 message is not a call and has no calldata (see the EIP-712 container section of ERC-7730).",
+        "$comment": "An EIP-712 message is not a call, so it has no callTypes (see the EIP-712 container section of ERC-7730).",
         "properties": {
             "display": {
                 "properties": {
                     "formats": {
-                        "properties": {
-                            "$fallback": false
-                        },
                         "additionalProperties": {
                             "not": {
                                 "required": [
@@ -351,62 +348,32 @@
                     "description": "The list includes formatting info for each field of a structure. For contract bindings, entries are keyed by the full function signature with parameter names; for EIP712 bindings, entries are keyed by the string returned by EIP 712 encodeType on the primary type.",
                     "type": "object",
                     "propertyNames": {
-                        "anyOf": [
-                            {
-                                "pattern": "^\\s*[A-Za-z_][A-Za-z0-9_:]*\\s*\\(.*\\)$"
-                            },
-                            {
-                                "const": "$fallback"
-                            }
-                        ]
+                        "pattern": "^\\s*[A-Za-z_][A-Za-z0-9_:]*\\s*\\(.*\\)$"
                     },
                     "additionalProperties": {
-                        "oneOf": [
-                            {
-                                "title": "A structured data format specification",
-                                "description": "A structured data format specification contains formatting information of fields in a single type of message.",
-                                "type": "object",
-                                "properties": {
-                                    "$id": {
-                                        "$ref": "#/$definitions/id"
-                                    },
-                                    "intent": {
-                                        "$ref": "#/$display/intent"
-                                    },
-                                    "interpolatedIntent": {
-                                        "$ref": "#/$display/interpolatedIntent"
-                                    },
-                                    "callTypes": {
-                                        "$ref": "#/$display/callTypes"
-                                    },
-                                    "fields": {
-                                        "$ref": "#/$display/fields"
-                                    }
-                                },
-                                "additionalProperties": false,
-                                "required": [
-                                    "intent"
-                                ]
+                        "title": "A structured data format specification",
+                        "description": "A structured data format specification contains formatting information of fields in a single type of message.",
+                        "type": "object",
+                        "properties": {
+                            "$id": {
+                                "$ref": "#/$definitions/id"
                             },
-                            {
-                                "title": "A structured data format specification, redirected via a top-level switch",
-                                "type": "object",
-                                "properties": {
-                                    "$id": {
-                                        "$ref": "#/$definitions/id"
-                                    },
-                                    "callTypes": {
-                                        "$ref": "#/$display/callTypes"
-                                    },
-                                    "switch": {
-                                        "$ref": "#/$customEncoding/topLevelSwitch"
-                                    }
-                                },
-                                "required": [
-                                    "switch"
-                                ],
-                                "additionalProperties": false
+                            "intent": {
+                                "$ref": "#/$display/intent"
+                            },
+                            "interpolatedIntent": {
+                                "$ref": "#/$display/interpolatedIntent"
+                            },
+                            "callTypes": {
+                                "$ref": "#/$display/callTypes"
+                            },
+                            "fields": {
+                                "$ref": "#/$display/fields"
                             }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                            "intent"
                         ]
                     }
                 }
@@ -2274,93 +2241,6 @@
                     }
                 }
             ]
-        },
-        "topLevelSwitch": {
-            "title": "switch at the top of a structured data format specification",
-            "type": "object",
-            "properties": {
-                "expression": {
-                    "oneOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "object",
-                            "properties": {
-                                "path": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "path"
-                            ],
-                            "additionalProperties": false
-                        },
-                        {
-                            "$ref": "#/$customEncoding/primitiveNode"
-                        }
-                    ]
-                },
-                "cases": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "oneOf": [
-                            {
-                                "const": "reject"
-                            },
-                            {
-                                "type": "object",
-                                "properties": {
-                                    "switch": {
-                                        "$ref": "#/$customEncoding/topLevelSwitch"
-                                    }
-                                },
-                                "required": [
-                                    "switch"
-                                ],
-                                "additionalProperties": false
-                            },
-                            {
-                                "type": "object",
-                                "properties": {
-                                    "interaction": {
-                                        "$ref": "#/$customEncoding/interaction"
-                                    }
-                                },
-                                "required": [
-                                    "interaction"
-                                ],
-                                "additionalProperties": false
-                            },
-                            {
-                                "title": "A case that directly decodes and displays its own data, same shape as an ordinary format entry",
-                                "type": "object",
-                                "properties": {
-                                    "intent": {
-                                        "$ref": "#/$display/intent"
-                                    },
-                                    "interpolatedIntent": {
-                                        "$ref": "#/$display/interpolatedIntent"
-                                    },
-                                    "fields": {
-                                        "$ref": "#/$display/fields"
-                                    }
-                                },
-                                "required": [
-                                    "fields"
-                                ],
-                                "additionalProperties": false
-                            }
-                        ]
-                    },
-                    "propertyNames": { "minLength": 1 }
-                }
-            },
-            "required": [
-                "expression",
-                "cases"
-            ],
-            "additionalProperties": false
         },
         "interaction": {
             "title": "interaction: a call synthesized from already-decoded pieces",
