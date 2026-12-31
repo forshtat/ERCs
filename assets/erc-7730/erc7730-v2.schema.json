@@ -31,6 +31,39 @@
             "$ref": "#/$display/main"
         }
     },
+    "if": {
+        "properties": {
+            "context": {
+                "required": [
+                    "eip712"
+                ]
+            }
+        },
+        "required": [
+            "context"
+        ]
+    },
+    "then": {
+        "$comment": "An EIP-712 message is not a call and has no calldata (see the EIP-712 container section of ERC-7730).",
+        "properties": {
+            "display": {
+                "properties": {
+                    "formats": {
+                        "properties": {
+                            "$fallback": false
+                        },
+                        "additionalProperties": {
+                            "not": {
+                                "required": [
+                                    "callTypes"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
     "additionalProperties": false,
     "$context": {
         "main": {
@@ -649,6 +682,28 @@
                     }
                 },
                 {
+                    "if": {
+                        "properties": {
+                            "format": {
+                                "const": "abi"
+                            }
+                        },
+                        "required": [
+                            "format"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "params": {
+                                "$ref": "#/$customEncoding/abiParameters"
+                            }
+                        },
+                        "required": [
+                            "params"
+                        ]
+                    }
+                },
+                {
                     "not": {
                         "required": [
                             "switch",
@@ -1035,6 +1090,11 @@
                     "title": "customEncoding format",
                     "const": "customEncoding",
                     "description": "The field is a value whose layout is not ABI-encoded. `params` holds the customEncoding node that describes the layout (see the customEncoding section of ERC-7730)."
+                },
+                {
+                    "title": "abi format",
+                    "const": "abi",
+                    "description": "The field is a bytes value that always holds the same ABI-encoded values. `params` holds the tuple type and the fields that display it (see the abi section of ERC-7730)."
                 }
             ]
         },
@@ -2356,6 +2416,12 @@
                 "spenderPath": {
                     "$ref": "#/$format/calldataParameters/properties/spenderPath"
                 },
+                "chainId": {
+                    "$ref": "#/$format/calldataParameters/properties/chainId"
+                },
+                "chainIdPath": {
+                    "$ref": "#/$format/calldataParameters/properties/chainIdPath"
+                },
                 "operation": {
                     "$ref": "#/$customEncoding/operationParam"
                 }
@@ -2388,6 +2454,12 @@
                         "required": [
                             "spender",
                             "spenderPath"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "chainId",
+                            "chainIdPath"
                         ]
                     }
                 ]
@@ -2457,9 +2529,34 @@
             "title": "A format usable on an object entry",
             "$ref": "#/$format/names",
             "not": {
-                "const": "customEncoding"
+                "enum": [
+                    "customEncoding",
+                    "abi"
+                ]
             },
-            "description": "Any format except customEncoding: an entry that holds a nested structure declares it with `schema`."
+            "description": "Any format except customEncoding and abi: an entry that holds a nested structure declares it with `schema`."
+        },
+        "abiParameters": {
+            "title": "ABI Decoding Parameters",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "pattern": "^\\(.*\\)(\\[\\])?$",
+                    "description": "The tuple type that the value is decoded with, written like a tuple case of a switch."
+                },
+                "intent": {
+                    "$ref": "#/$display/intent"
+                },
+                "fields": {
+                    "$ref": "#/$display/fields"
+                }
+            },
+            "required": [
+                "type",
+                "fields"
+            ],
+            "additionalProperties": false
         }
     }
 }

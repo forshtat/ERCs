@@ -78,7 +78,8 @@
                                         "format": "calldata",
                                         "params": {
                                             "calleePath": "~.to",
-                                            "amountPath": "~.value"
+                                            "amountPath": "~.value",
+                                            "operation": "CALL"
                                         }
                                     }
                                 ]
