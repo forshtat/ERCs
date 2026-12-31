@@ -671,6 +671,19 @@
                     }
                 },
                 {
+                    "if": {
+                        "required": [
+                            "switch"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "path"
+                        ]
+                    },
+                    "$comment": "the path of a switch field gives its payload (see the switch section of ERC-7730)."
+                },
+                {
                     "not": {
                         "required": [
                             "switch",
@@ -2182,7 +2195,11 @@
                     "type": "object",
                     "properties": {
                         "format": {
-                            "$ref": "#/$customEncoding/entryFormat"
+                            "enum": [
+                                "raw",
+                                "calldata"
+                            ],
+                            "description": "The payload of a switch is a byte string, so a case accepts only the formats that take one."
                         },
                         "params": {
                             "type": "object"
@@ -2217,7 +2234,7 @@
                     "additionalProperties": false
                 },
                 {
-                    "title": "Tuple-signature-key shorthand: decode as standard ABI using this Solidity tuple type, then apply intent/fields inline",
+                    "title": "Tuple case: decode the payload as standard ABI with this parameter list, then display it with intent and fields, as an entry of display.formats does for a function",
                     "type": "object",
                     "minProperties": 1,
                     "maxProperties": 1,
@@ -2237,7 +2254,7 @@
                         "additionalProperties": false
                     },
                     "propertyNames": {
-                        "pattern": "^\\(.*\\)(\\[\\])?$"
+                        "pattern": "^\\(.*\\)$"
                     }
                 }
             ]
@@ -2382,8 +2399,8 @@
             "properties": {
                 "type": {
                     "type": "string",
-                    "pattern": "^\\(.*\\)(\\[\\])?$",
-                    "description": "The tuple type that the value is decoded with, written like a tuple case of a switch."
+                    "pattern": "^\\(.*\\)$",
+                    "description": "The parameter list that the value is decoded with, written like a tuple case of a switch."
                 },
                 "intent": {
                     "$ref": "#/$display/intent"
