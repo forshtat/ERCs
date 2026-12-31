@@ -1800,9 +1800,6 @@
         "object": {
             "type": "object",
             "properties": {
-                "type": {
-                    "const": "object"
-                },
                 "entries": {
                     "type": "array",
                     "items": {
@@ -1847,17 +1844,18 @@
                                     ],
                                     "properties": {
                                         "schema": {
-                                            "required": [
-                                                "type"
-                                            ],
-                                            "properties": {
-                                                "type": {
-                                                    "enum": [
-                                                        "object",
-                                                        "sequence"
+                                            "anyOf": [
+                                                {
+                                                    "required": [
+                                                        "entries"
+                                                    ]
+                                                },
+                                                {
+                                                    "required": [
+                                                        "element"
                                                     ]
                                                 }
-                                            }
+                                            ]
                                         }
                                     }
                                 },
@@ -2053,18 +2051,14 @@
                 }
             },
             "required": [
-                "type",
                 "entries"
             ],
             "additionalProperties": false,
-            "description": "Named entries decoded one after another, in declaration order."
+            "description": "An object node, identified by its `entries` key: named entries decoded one after another, in declaration order."
         },
         "sequence": {
             "type": "object",
             "properties": {
-                "type": {
-                    "const": "sequence"
-                },
                 "element": {
                     "allOf": [
                         {
@@ -2074,13 +2068,8 @@
                             "not": {
                                 "anyOf": [
                                     {
-                                        "properties": {
-                                            "type": {
-                                                "const": "sequence"
-                                            }
-                                        },
                                         "required": [
-                                            "type"
+                                            "element"
                                         ]
                                     },
                                     {
@@ -2104,11 +2093,10 @@
                 }
             },
             "required": [
-                "type",
                 "element"
             ],
             "additionalProperties": false,
-            "description": "Repeats `element` until the buffer is exhausted. Each element MUST consume at least one byte. The element MUST NOT run to the end of its buffer: a sequence or a packed_bytes with toEnd is rejected here, and the spec states the remaining placement rules."
+            "description": "A sequence node, identified by its `element` key. Repeats `element` until the buffer is exhausted. Each element MUST consume at least one byte. The element MUST NOT run to the end of its buffer: a sequence or a packed_bytes with toEnd is rejected here, and the spec states the remaining placement rules."
         },
         "fieldSwitch": {
             "title": "switch used as a field-format-specification key (sibling-path-sourced form)",

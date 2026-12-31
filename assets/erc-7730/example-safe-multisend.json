@@ -30,9 +30,7 @@
                         "label": "Batched calls",
                         "format": "customEncoding",
                         "params": {
-                            "type": "sequence",
                             "element": {
-                                "type": "object",
                                 "entries": [
                                     {
                                         "name": "operation",
