@@ -31,6 +31,39 @@
             "$ref": "#/$display/main"
         }
     },
+    "if": {
+        "properties": {
+            "context": {
+                "required": [
+                    "eip712"
+                ]
+            }
+        },
+        "required": [
+            "context"
+        ]
+    },
+    "then": {
+        "$comment": "An EIP-712 message is not a call and has no calldata (see the EIP-712 container section of ERC-7730).",
+        "properties": {
+            "display": {
+                "properties": {
+                    "formats": {
+                        "properties": {
+                            "$fallback": false
+                        },
+                        "additionalProperties": {
+                            "not": {
+                                "required": [
+                                    "callTypes"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
     "additionalProperties": false,
     "$context": {
         "main": {
