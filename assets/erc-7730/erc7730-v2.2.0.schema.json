@@ -995,7 +995,7 @@
                     "title": "Mask",
                     "type": "string",
                     "pattern": "^0x[0-9a-fA-F]+$|^0b[01]+$",
-                    "description": "Optional. A hex or 0b binary mask applied to the integer before the map keys are looked up."
+                    "description": "Optional. A hex or 0b binary mask. The map keys are looked up with the bitwise AND of the integer and the mask."
                 }
             }
         },
@@ -1544,7 +1544,7 @@
                     "title": "Mask",
                     "type": "string",
                     "pattern": "^0x[0-9a-fA-F]+$|^0b[01]+$",
-                    "description": "Optional. A hex or 0b binary mask applied to the integer before the enum keys are looked up."
+                    "description": "Optional. A hex or 0b binary mask. The enum keys are looked up with the bitwise AND of the integer and the mask."
                 }
             },
             "required": [
@@ -1951,8 +1951,7 @@
                                             "enum": [
                                                 "raw",
                                                 "addressName",
-                                                "tokenTicker",
-                                                "interoperableAddressName"
+                                                "tokenTicker"
                                             ]
                                         }
                                     }
@@ -2013,7 +2012,8 @@
                                         "format": {
                                             "enum": [
                                                 "raw",
-                                                "calldata"
+                                                "calldata",
+                                                "interoperableAddressName"
                                             ]
                                         }
                                     }
@@ -2185,7 +2185,8 @@
                         "format": {
                             "enum": [
                                 "raw",
-                                "calldata"
+                                "calldata",
+                                "interoperableAddressName"
                             ],
                             "description": "The payload of a switch is a byte string, so a case accepts only the formats that take one."
                         },
