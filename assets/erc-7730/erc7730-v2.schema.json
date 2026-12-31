@@ -2347,7 +2347,8 @@
             "additionalProperties": false
         },
         "operationParam": {
-            "title": "operation: the EVM operation used to execute an embedded call, for format:calldata",
+            "title": "operation: the EVM operation used to make a nested call, for format:calldata and for interaction",
+            "description": "Optional. CALL (the default) or DELEGATECALL, as a constant or as a map reference whose values are CALL or DELEGATECALL.",
             "oneOf": [
                 {
                     "enum": [
@@ -2356,52 +2357,11 @@
                     ]
                 },
                 {
-                    "type": "object",
-                    "properties": {
-                        "expression": {
-                            "oneOf": [
-                                {
-                                    "type": "string"
-                                },
-                                {
-                                    "type": "object",
-                                    "properties": {
-                                        "path": {
-                                            "type": "string"
-                                        }
-                                    },
-                                    "required": [
-                                        "path"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            ]
-                        },
-                        "cases": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "enum": [
-                                    "CALL",
-                                    "DELEGATECALL"
-                                ]
-                            },
-                            "propertyNames": {
-                                "anyOf": [
-                                    {
-                                        "pattern": "^0x([0-9a-fA-F]{2})+$"
-                                    },
-                                    {
-                                        "const": "$default"
-                                    }
-                                ]
-                            }
-                        }
-                    },
+                    "$ref": "#/$format/mapReference",
                     "required": [
-                        "expression",
-                        "cases"
-                    ],
-                    "additionalProperties": false
+                        "map",
+                        "keyPath"
+                    ]
                 }
             ]
         },
