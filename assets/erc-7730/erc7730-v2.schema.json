@@ -586,9 +586,6 @@
                 },
                 "switch": {
                     "$ref": "#/$customEncoding/fieldSwitch"
-                },
-                "interaction": {
-                    "$ref": "#/$customEncoding/interaction"
                 }
             },
             "allOf": [
@@ -602,29 +599,6 @@
                 },
                 {
                     "$ref": "#/$format/formatParams"
-                },
-                {
-                    "not": {
-                        "required": [
-                            "interaction",
-                            "format"
-                        ]
-                    },
-                    "$comment": "interaction is mutually exclusive with format (see the interaction section of ERC-7730)."
-                },
-                {
-                    "not": {
-                        "required": [
-                            "interaction",
-                            "visible"
-                        ],
-                        "properties": {
-                            "visible": {
-                                "type": "object"
-                            }
-                        }
-                    },
-                    "$comment": "interaction has no value for ifNotIn or mustMatch to compare (see the visible section of ERC-7730)."
                 },
                 {
                     "if": {
@@ -641,28 +615,6 @@
                         "properties": {
                             "params": {
                                 "$ref": "#/$customEncoding/node"
-                            }
-                        },
-                        "required": [
-                            "params"
-                        ]
-                    }
-                },
-                {
-                    "if": {
-                        "properties": {
-                            "format": {
-                                "const": "abi"
-                            }
-                        },
-                        "required": [
-                            "format"
-                        ]
-                    },
-                    "then": {
-                        "properties": {
-                            "params": {
-                                "$ref": "#/$customEncoding/abiParameters"
                             }
                         },
                         "required": [
@@ -691,15 +643,6 @@
                         ]
                     },
                     "$comment": "switch is mutually exclusive with format (see the switch section of ERC-7730)."
-                },
-                {
-                    "not": {
-                        "required": [
-                            "switch",
-                            "interaction"
-                        ]
-                    },
-                    "$comment": "switch is mutually exclusive with interaction (see the switch section of ERC-7730)."
                 }
             ],
             "unevaluatedProperties": false
@@ -1070,11 +1013,6 @@
                     "title": "customEncoding format",
                     "const": "customEncoding",
                     "description": "The field is a value whose layout is not ABI-encoded. `params` holds the customEncoding node that describes the layout (see the customEncoding section of ERC-7730)."
-                },
-                {
-                    "title": "abi format",
-                    "const": "abi",
-                    "description": "The field is a bytes value that always holds the same ABI-encoded values. `params` holds the tuple type and the fields that display it (see the abi section of ERC-7730)."
                 }
             ]
         },
@@ -2248,112 +2186,8 @@
                 }
             ]
         },
-        "interaction": {
-            "title": "interaction: a call synthesized from already-decoded pieces",
-            "type": "object",
-            "properties": {
-                "callee": {
-                    "$ref": "#/$format/calldataParameters/properties/callee"
-                },
-                "calleePath": {
-                    "$ref": "#/$format/calldataParameters/properties/calleePath"
-                },
-                "signature": {
-                    "type": "string"
-                },
-                "args": {
-                    "type": "array",
-                    "items": {
-                        "oneOf": [
-                            {
-                                "type": "object",
-                                "properties": {
-                                    "path": {
-                                        "type": "string"
-                                    }
-                                },
-                                "required": [
-                                    "path"
-                                ],
-                                "additionalProperties": false
-                            },
-                            {
-                                "type": "object",
-                                "properties": {
-                                    "value": {}
-                                },
-                                "required": [
-                                    "value"
-                                ],
-                                "additionalProperties": false
-                            }
-                        ]
-                    }
-                },
-                "amount": {
-                    "$ref": "#/$format/calldataParameters/properties/amount"
-                },
-                "amountPath": {
-                    "$ref": "#/$format/calldataParameters/properties/amountPath"
-                },
-                "spender": {
-                    "$ref": "#/$format/calldataParameters/properties/spender"
-                },
-                "spenderPath": {
-                    "$ref": "#/$format/calldataParameters/properties/spenderPath"
-                },
-                "chainId": {
-                    "$ref": "#/$format/calldataParameters/properties/chainId"
-                },
-                "chainIdPath": {
-                    "$ref": "#/$format/calldataParameters/properties/chainIdPath"
-                },
-                "operation": {
-                    "$ref": "#/$customEncoding/operationParam"
-                }
-            },
-            "required": [
-                "signature",
-                "args"
-            ],
-            "oneOf": [
-                {
-                    "required": [
-                        "callee"
-                    ]
-                },
-                {
-                    "required": [
-                        "calleePath"
-                    ]
-                }
-            ],
-            "not": {
-                "anyOf": [
-                    {
-                        "required": [
-                            "amount",
-                            "amountPath"
-                        ]
-                    },
-                    {
-                        "required": [
-                            "spender",
-                            "spenderPath"
-                        ]
-                    },
-                    {
-                        "required": [
-                            "chainId",
-                            "chainIdPath"
-                        ]
-                    }
-                ]
-            },
-            "additionalProperties": false
-        },
         "operationParam": {
-            "title": "operation: the EVM operation used to make a nested call, for format:calldata and for interaction",
+            "title": "operation: the EVM operation used to make a nested call, for format:calldata",
             "description": "Optional. CALL (the default) or DELEGATECALL, as a constant or as a map reference whose values are CALL or DELEGATECALL.",
             "oneOf": [
                 {
@@ -2375,34 +2209,9 @@
             "title": "A format usable on an object entry",
             "$ref": "#/$format/names",
             "not": {
-                "enum": [
-                    "customEncoding",
-                    "abi"
-                ]
+                "const": "customEncoding"
             },
-            "description": "Any format except customEncoding and abi: an entry that holds a nested structure declares it with `schema`."
-        },
-        "abiParameters": {
-            "title": "ABI Decoding Parameters",
-            "type": "object",
-            "properties": {
-                "type": {
-                    "type": "string",
-                    "pattern": "^\\(.*\\)$",
-                    "description": "The parameter list that the value is decoded with, written like a tuple case of a switch."
-                },
-                "intent": {
-                    "$ref": "#/$display/intent"
-                },
-                "fields": {
-                    "$ref": "#/$display/fields"
-                }
-            },
-            "required": [
-                "type",
-                "fields"
-            ],
-            "additionalProperties": false
+            "description": "Any format except customEncoding: an entry that holds a nested structure declares it with `schema`."
         }
     }
 }
